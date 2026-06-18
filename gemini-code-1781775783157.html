@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENIOR INSIGHTS par Grand Mercredi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Chargement des polices Poppins et Playfair Display pour coller à tes captures -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Styles Globaux */
+        body {
+            background-color: #FBF8F3; /* Fond crème officiel */
+            color: #000000;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* En-tête Alignée sur tes images */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            background-color: #FBF8F3;
+        }
+
+        .brand-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: 0 auto; /* Centre le bloc logo parfaitement */
+            padding-left: 100px; /* Compense la largeur du bouton à droite */
+        }
+
+        .main-title {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .sub-brand {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 26px;
+            font-weight: 600;
+            margin-top: -5px;
+        }
+
+        /* Boutons de navigation Rose */
+        .btn-nav {
+            background-color: #F1CBDC;
+            color: #000000;
+            text-decoration: none;
+            padding: 10px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-nav:hover {
+            opacity: 0.8;
+        }
+
+        /* Structure des Pages */
+        .page-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Masquage de la page 2 par défaut */
+        #page-rendezvous {
+            display: none;
+        }
+
+        /* Ligne décorative Jaune */
+        .yellow-tag {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .yellow-line {
+            height: 2px;
+            width: 40px;
+            background-color: #FDE961;
+        }
+
+        /* Typographies Éditoriales */
+        h1 {
+            font-size: 44px;
+            font-weight: 400;
+            line-height: 1.2;
+            margin: 0 0 20px 0;
+            letter-spacing: -1px;
+        }
+
+        .hero-description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333333;
+            max-width: 650px;
+            margin: 0 auto 35px auto;
+        }
+
+        /* Grille des statistiques (PAGE 1) */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .stat-card {
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            padding: 30px 25px;
+            text-align: left;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .stat-card .yellow-line {
+            width: 30px;
+            margin-bottom: 15px;
+        }
+
+        .stat-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-desc {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #555555;
+            margin: 0;
+        }
+
+        /* Grande Section Rose de Bas de Page (PAGE 1) */
+        .cta-box-pink {
+            background-color: #F1CBDC;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin-top: 40px;
+        }
+
+        .cta-box-pink h2 {
+            font-size: 38px;
+            font-weight: 500;
+            margin: 0 0 20px 0;
+            letter-spacing: -1px;
+        }
+
+        .cta-box-pink p {
+            font-size: 14px;
+            max-width: 500px;
+            margin: 0 auto 30px auto;
+            line-height: 1.5;
+        }
+
+        .btn-white {
+            background-color: #FFFFFF;
+            color: #000000;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Encadré de contact de la PAGE 2 */
+        .contact-box-white {
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            border: 1px solid #FFF3CD;
+            padding: 40px;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .contact-box-white .email-label {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: lowercase;
+            margin-bottom: 20px;
+        }
+
+        .contact-box-white .email-address {
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        /* ZONE AGENT IA DIFY (S'affiche après tout le reste) */
+        .ia-section {
+            background-color: #FFFFFF;
+            border-top: 2px solid #FDE961;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .ia-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .ia-iframe-wrapper {
+            background: #FBF8F3;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.03);
+            margin-top: 30px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 12px;
+        }
+
+        /* Pied de page discret avec CGU */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 12px;
+            color: #666666;
+            background-color: #FFFFFF;
+            border-top: 1px solid #E5E5E5;
+        }
+
+        .cgu-trigger {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Modale CGU */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+        .modal-box {
+            background: #FBF8F3;
+            padding: 35px;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 75vh;
+            overflow-y: auto;
+            border: 2px solid #FDE961;
+            position: relative;
+            text-align: left;
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: #F1CBDC;
+            border: none; padding: 6px 14px;
+            border-radius: 20px; font-weight: bold; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barre de Navigation Unique et Centrée -->
+    <header>
+        <div class="brand-container">
+            <div class="main-title">SENIOR INSIGHTS par</div>
+            <div class="sub-brand">grand mercredi</div>
+        </div>
+        <!-- Bouton dynamique alternatif -->
+        <button id="nav-toggle-btn" class="btn-nav" onclick="togglePage()">Demander l'accès</button>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- CONTENU PAGE 1 : VITRINE & STATS -->
+    <!-- ========================================== -->
+    <div id="page-vitrine" class="page-section">
+        <div class="yellow-tag">
+            <div class="yellow-line"></div>
+            Intelligence comportementale pour marques premium
+            <div class="yellow-line"></div>
+        </div>
+
+        <h1>Comprendre l’économie senior<br>avant le marché.</h1>
+
+        <p class="hero-description">
+            SENIOR INSIGHTS relié à Intelligence Sénior du groupe Grand-Mercredi associe recherche comportementale, données stratégiques et analyse assistée par IA pour aider les marques de luxe et premium à comprendre les seniors, les grands-parents et les familles qu'ils influencent.
+        </p>
+
+        <button class="btn-nav" style="padding: 14px 28px;" onclick="togglePage()">Demander l'accès à la base</button>
+
+        <h2 style="font-size: 32px; font-weight: 500; margin: 80px 0 20px 0; letter-spacing: -1px;">Des signaux visibles,<br>rarement décodés.</h2>
+        <p style="font-size: 14px; color: #444; max-width: 600px; margin: 0 auto 50px auto;">Une couche d'intelligence sélectionnée pour les équipes qui conçoivent produits, services, campagnes et expériences pour une audience puissante mais encore sous-modélisée : les grands-parents.</p>
+
+        <!-- Grille de cartes statistiques (Correction du 4.8T par 5M pour tes volumes Mindbaz) -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="yellow-line"></div>
+                <div class="stat-number">72%</div>
+                <div class="stat-title">Une influence intergénérationnelle</div>
+                <div class="stat-desc">Les grands-parents restent souvent invisibles dans les données de marque, alors qu'ils orientent les décisions familiales par le conseil, le cadeau et la confiance.</div>
+            </div>
+            <div class="stat-card">
+                <div class="yellow-line"></div>
+                <div class="stat-number">5M</div>
+                <div class="stat-title">Une économie premium de la longévité</div>
+                <div class="stat-desc">De la santé au voyage, de la finance à l'habitat, les seniors privilégient les marques qui allient dignité, clarté et utilité réelle à travers des volumes de routage qualifiés.</div>
+            </div>
+            <div class="stat-card">
+                <div class="yellow-line"></div>
+                <div class="stat-number">AI</div>
+                <div class="stat-title">Modélisé pour décider</div>
+                <div class="stat-desc">Notre base exclusive traduit les comportements seniors qualitatifs en schémas stratégiques activables pour les équipes marque, produit et innovation.</div>
+            </div>
+        </div>
+
+        <!-- Grand Bloc Rose du bas -->
+        <div class="cta-box-pink">
+            <div class="yellow-line" style="margin: 0 auto 20px auto; width: 40px;"></div>
+            <h2>Demandez l’accès à<br>la base IA exclusive.</h2>
+            <p>Pour les marques premium, agences et équipes innovation qui recherchent une lecture stratégique plus claire des seniors, des grands-parents et des comportements qui façonnent les décisions des foyers de demain.</p>
+            <button class="btn-white" onclick="togglePage()">Demander l'accès</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CONTENU PAGE 2 : FORMULAIRE DE CONTACT -->
+    <!-- ========================================== -->
+    <div id="page-rendezvous" class="page-section">
+        <div class="yellow-tag">
+            <div class="yellow-line"></div>
+            Accès à la base IA exclusive
+            <div class="yellow-line"></div>
+        </div>
+
+        <h1 style="font-size: 56px; font-weight: 500; letter-spacing: -2px;">Prenez rendez-vous.</h1>
+        <p style="font-size: 15px; color: #333; max-width: 550px; margin: 20px auto 45px auto; line-height: 1.6;">
+            Notre équipe vous présentera les conditions d’accès, les cas d’usage et les données disponibles pour votre marque.
+        </p>
+
+        <div class="contact-box-white">
+            <div class="email-label">envoyez nous un mail au</div>
+            <div class="email-address">contact@grand-mercredi.com</div>
+            <div class="yellow-line" style="margin: 0 auto; width: 50px; height: 3px;"></div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- BLOC COMPLÉMENTAIRE : AGENT IA DIFY -->
+    <!-- ========================================== -->
+    <div class="ia-section">
+        <div class="ia-container">
+            <div class="yellow-tag">
+                <div class="yellow-line"></div> Démonstrateur technologique <div class="yellow-line"></div>
+            </div>
+            <h2 style="font-size: 32px; font-weight: 500; margin: 0 0 10px 0; letter-spacing: -1px;">Interrogez Senior Insights AI</h2>
+            <p style="font-size: 14px; color: #555; max-width: 600px; margin: 0 auto;">Posez vos questions en direct sur les études comportementales IFOP, DREES et les performances des campagnes.</p>
+            
+            <div class="ia-iframe-wrapper">
+                <!-- ⚠️ Remplace cette URL par ton lien de partage Iframe de Dify -->
+                <iframe src="https://udify.app/chatbot/TON-ID-DIFY" allow="microphone"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pied de page avec Mentions Légales Intégrées -->
+    <footer>
+        <span class="cgu-trigger" onclick="openCgu()">Conditions Générales & Mentions Légales</span>
+        <div>&copy; 2026 SENIOR INSIGHTS par Grand Mercredi. Tous droits réservés.</div>
+    </footer>
+
+    <!-- Fenêtre surgissante Mentions Légales -->
+    <div id="modal-cgu" class="modal-overlay" onclick="closeCgu(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="document.getElementById('modal-cgu').style.display='none'">Fermer</button>
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; margin-top: 0;">Conditions Générales & Mentions Légales</h3>
+            <div style="font-size: 13px; line-height: 1.6; color: #333;">
+                <p><strong>1. Édition :</strong> Ce portail est édité par Grand Mercredi SAS, cabinet de conseil spécialisé dans les structures et comportements familiaux des seniors.</p>
+                <p><strong>2. Données et IA :</strong> L'agent conversationnel Dify exploite des connaissances issues d'études certifiées (IFOP, Ined, Drees) et d'historiques anonymisés de routage Mindbaz (5 millions d'envois).</p>
+                <p><strong>3. RGPD :</strong> Les correspondances initiées vers l'adresse <em>contact@grand-mercredi.com</em> font l'objet d'un archivage sécurisé et conforme aux directives européennes de protection des données.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de gestion de la navigation et des fenêtres -->
+    <script>
+        function togglePage() {
+            var page1 = document.getElementById('page-vitrine');
+            var page2 = document.getElementById('page-rendezvous');
+            var btn = document.getElementById('nav-toggle-btn');
+
+            if (page1.style.display !== 'none') {
+                page1.style.display = 'none';
+                page2.style.display = 'block';
+                btn.innerText = 'Retour au site';
+            } else {
+                page1.style.display = 'block';
+                page2.style.display = 'none';
+                btn.innerText = "Demander l'accès";
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openCgu() { document.getElementById('modal-cgu').style.display = 'flex'; }
+        function closeCgu(e) { if (e.target.id === 'modal-cgu') { document.getElementById('modal-cgu').style.display = 'none'; } }
+    </script>
+</body>
+</html>
